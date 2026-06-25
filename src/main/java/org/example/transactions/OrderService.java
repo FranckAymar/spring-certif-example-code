@@ -1,6 +1,8 @@
 package org.example.transactions;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -12,8 +14,12 @@ public class OrderService {
         this.paymentService = paymentService;
     }
 
-    @Transactional
-    public void processOrder() {
+    @Transactional(
+            propagation = Propagation.REQUIRED,
+            isolation = Isolation.READ_COMMITTED,
+            timeout = 30,
+            readOnly = false
+    )    public void processOrder() {
         // Outer transaction starts here
         System.out.println("Processing order...");
         paymentService.processPayment(); // Calls a method with REQUIRES_NEW

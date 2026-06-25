@@ -1,4 +1,4 @@
-package scope;
+package org.example.scope;
 
 import org.springframework.context.annotation.Bean;
 
