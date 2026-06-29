@@ -15,9 +15,5 @@ public class MyConfig {
         TransferServiceImpl service = new TransferServiceImpl();
         return service;
     }
- 
-    @Bean
-    public AccountService accountService() {
-        return new AccountServiceImpl(accountRepository());
-    }
+
 }
